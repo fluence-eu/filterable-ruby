@@ -59,15 +59,19 @@ class Contract < ActiveRecord::Base
 
   datable   document_since: { document_attachment: :created_at }
   equatable document_type: { document_blob: :content_type },
-    annex_type: { annexes_blobs: :content_type }
+            annex_type: { annexes_blobs: :content_type }
   attachable :document, annex: :annexes
 end
 
 RSpec.describe 'ActiveStorage integration' do
   def blob(content_type, byte_size = 1)
     ActiveStorage::Blob.create!(
-      key: SecureRandom.base36(28), filename: 'file', content_type: content_type,
-      byte_size: byte_size, checksum: 'x', service_name: 'test'
+      key: SecureRandom.base36(28),
+      filename: 'file',
+      content_type: content_type,
+      byte_size: byte_size,
+      checksum: 'x',
+      service_name: 'test'
     )
   end
 

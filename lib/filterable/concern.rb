@@ -105,7 +105,7 @@ module Filterable
         return report if filters_params.empty?
 
         filters.select { |filter| filter.respond_to?(:applied) }
-          .reduce(report) { |acc, filter| acc.deep_merge(report_from(filter, filters_params, context)) }
+               .reduce(report) { |acc, filter| acc.deep_merge(report_from(filter, filters_params, context)) }
       end
 
       # A validator checking every declaration against the model's columns, meant
