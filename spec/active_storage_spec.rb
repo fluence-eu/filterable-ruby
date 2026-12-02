@@ -59,7 +59,7 @@ class Contract < ActiveRecord::Base
 
   datable   document_since: { document_attachment: :created_at }
   equatable document_type: { document_blob: :content_type },
-            annex_type: { annexes_blobs: :content_type }
+    annex_type: { annexes_blobs: :content_type }
   attachable :document, annex: :annexes
 end
 

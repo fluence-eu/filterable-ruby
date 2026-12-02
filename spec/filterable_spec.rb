@@ -1127,7 +1127,7 @@ RSpec.describe Filterable::Concern do
 
     it 'maps a bare attribute onto its own column' do
       model.datable(:value_date).sortable(:value_date).equatable(:reference).rangeable(:gross_amount_cents)
-           .scopable(:cheaper_than).togglable(:priced).attachable(:document).matchable(:reference)
+        .scopable(:cheaper_than).togglable(:priced).attachable(:document).matchable(:reference)
 
       expect(model.datable_attribute_names[:value_date]).to eq(:value_date)
       expect(model.sortable_attribute_names[:value_date]).to eq(:value_date)
@@ -1142,8 +1142,8 @@ RSpec.describe Filterable::Concern do
 
     it 'aliases a public name to a column through a hash' do
       model.datable(date: :value_date).sortable(amount: :gross_amount_cents).equatable(ref: :reference)
-           .rangeable(amount: :gross_amount_cents).scopable(max_price: :cheaper_than).togglable(has_price: :priced)
-           .attachable(file: :document).matchable(code: :reference, case_sensitive: true)
+        .rangeable(amount: :gross_amount_cents).scopable(max_price: :cheaper_than).togglable(has_price: :priced)
+        .attachable(file: :document).matchable(code: :reference, case_sensitive: true)
 
       expect(model.datable_attribute_names[:date]).to eq(:value_date)
       expect(model.sortable_attribute_names[:amount]).to eq(:gross_amount_cents)
@@ -1158,7 +1158,7 @@ RSpec.describe Filterable::Concern do
 
     it 'ignores an unsupported declaration' do
       model.datable(42).sortable(nil).equatable(3.14).rangeable(Object.new).scopable(42).togglable(nil)
-           .attachable(1.5).matchable(42)
+        .attachable(1.5).matchable(42)
 
       expect(model.datable_attribute_names).to be_empty
       expect(model.sortable_attribute_names).to be_empty
