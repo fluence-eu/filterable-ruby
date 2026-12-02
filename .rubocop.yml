@@ -1,35 +1,22 @@
-AllCops:
-  TargetRubyVersion: 3.3
-  NewCops: enable
-  Exclude:
-    - 'vendor/**/*'
+# Omakase Ruby styling for Rails
+inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+
+# Overwrite or add rules to create your own house style
+#
+# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
+Layout/SpaceInsideArrayLiteralBrackets:
+  EnforcedStyle: no_space
 
 Style/StringLiterals:
   EnforcedStyle: single_quotes
+  Include:
+    - "**/*"
 
-Style/StringLiteralsInInterpolation:
-  EnforcedStyle: double_quotes
+Bundler/DuplicatedGem:
+  Enabled: true
 
-Layout/LineLength:
-  Exclude:
-    - 'filterable.gemspec'
+Bundler/DuplicatedGroup:
+  Enabled: true
 
-# `class_methods do` is the ActiveSupport::Concern DSL wrapping the whole
-# class-level API: its length tracks the number of public methods, not the
-# complexity of any of them (each method stays covered by the other metrics).
-Metrics/BlockLength:
-  AllowedMethods:
-    - class_methods
-  Exclude:
-    - 'spec/**/*'
-    - 'filterable.gemspec'
-
-# Spec support code is declarative (schema definitions, harness setup): its
-# length tracks the number of tables and columns, not complexity. Production
-# code under lib/ stays fully covered.
-Metrics/AbcSize:
-  Exclude:
-    - 'spec/**/*'
-Metrics/MethodLength:
-  Exclude:
-    - 'spec/**/*'
+Bundler/OrderedGems:
+  Enabled: true
