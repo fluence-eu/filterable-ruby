@@ -914,7 +914,7 @@ RSpec.describe Filterable::Concern do
     end
 
     it 'treats a proc returning nil as no default' do
-      model.default_filters(sort: -> {})
+      model.default_filters(sort: -> { })
 
       expect(model.filterable({}).map(&:id)).to contain_exactly(january.id, february.id, march.id)
       expect(model.applied_filters({})).to be_empty

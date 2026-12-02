@@ -2,7 +2,7 @@
 
 require 'simplecov'
 if ENV['SKIP_COVERAGE']
-  SimpleCov.at_exit {} # no-op: skip reporting entirely
+  SimpleCov.at_exit { } # no-op: skip reporting entirely
 else
   require 'undercover/simplecov_formatter'
 
