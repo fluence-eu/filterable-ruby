@@ -44,7 +44,7 @@ module Filterable
       declared = scope.matchable_attribute_names
       bounds(params, scope).filter_map do |name, terms|
         term = terms[key]
-        next unless term.is_a?(String) && term.present?
+        next if !term.is_a?(String) || term.blank?
 
         [name, declared[name], term, sensitive?(scope, name, terms)]
       end

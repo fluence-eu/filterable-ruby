@@ -2,7 +2,7 @@
 
 require 'simplecov'
 if ENV['SKIP_COVERAGE']
-  SimpleCov.at_exit {} # no-op: skip reporting entirely
+  SimpleCov.at_exit { } # no-op: skip reporting entirely
 else
   require 'undercover/simplecov_formatter'
 
@@ -64,8 +64,10 @@ class MovementDetail < ActiveRecord::Base
 
   datable :value_date, :booking_date, account_opened: { account: :opened_on }
   sortable :value_date, :gross_amount_cents
-  equatable :reference, :gross_amount_cents,
-            account_name: { account: :name }, bank_name: { account: { bank: :name } },
+  equatable :reference,
+            :gross_amount_cents,
+            account_name: { account: :name },
+            bank_name: { account: { bank: :name } },
             attached_bank_name: { attachable: { bank: :name } },
             source_account_name: { source: { account: :name } }
   rangeable :gross_amount_cents,

@@ -59,7 +59,7 @@ module Filterable
       sliced = sliced.to_unsafe_h if sliced.respond_to?(:to_unsafe_h)
       sliced.filter_map do |name, raw|
         scope_name = declared[name]
-        next unless toggled_on?(raw) && !scope_name.is_a?(Hash) && scope.respond_to?(scope_name)
+        next if !toggled_on?(raw) || scope_name.is_a?(Hash) || !scope.respond_to?(scope_name)
 
         [name, scope_name]
       end

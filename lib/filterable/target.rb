@@ -118,7 +118,8 @@ module Filterable
       concrete = constantize(path.last)
       return unless concrete
 
-      { klass: concrete, collection: false,
+      { klass: concrete,
+        collection: false,
         joins: polymorphic_join(model, reflection, concrete),
         condition: model.arel_table[reflection.foreign_type].eq(concrete.polymorphic_name) }
     end

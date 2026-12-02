@@ -66,8 +66,12 @@ end
 RSpec.describe 'ActiveStorage integration' do
   def blob(content_type, byte_size = 1)
     ActiveStorage::Blob.create!(
-      key: SecureRandom.base36(28), filename: 'file', content_type: content_type,
-      byte_size: byte_size, checksum: 'x', service_name: 'test'
+      key: SecureRandom.base36(28),
+      filename: 'file',
+      content_type: content_type,
+      byte_size: byte_size,
+      checksum: 'x',
+      service_name: 'test'
     )
   end
 

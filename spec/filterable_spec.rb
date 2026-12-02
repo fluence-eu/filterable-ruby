@@ -825,8 +825,10 @@ RSpec.describe Filterable::Concern do
 
     it 'reports every kind at once with indifferent access' do
       report = MovementDetail.applied_filters(
-        filters: { value_date: { after: '2026-02-01' }, reference: 'INV-1',
-                   gross_amount_cents: { max: 250 }, sort: '-value_date' }
+        filters: { value_date: { after: '2026-02-01' },
+                   reference: 'INV-1',
+                   gross_amount_cents: { max: 250 },
+                   sort: '-value_date' }
       )
 
       expect(report['value_date']).to eq('after' => '2026-02-01')
@@ -914,7 +916,7 @@ RSpec.describe Filterable::Concern do
     end
 
     it 'treats a proc returning nil as no default' do
-      model.default_filters(sort: -> {})
+      model.default_filters(sort: -> { })
 
       expect(model.filterable({}).map(&:id)).to contain_exactly(january.id, february.id, march.id)
       expect(model.applied_filters({})).to be_empty

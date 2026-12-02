@@ -1,35 +1,83 @@
-AllCops:
-  TargetRubyVersion: 3.3
-  NewCops: enable
-  Exclude:
-    - 'vendor/**/*'
+# Omakase Ruby styling for Rails
+inherit_gem: { rubocop-rails-omakase: rubocop.yml }
+
+# Overwrite or add rules to create your own house style
+#
+# # Use `[a, [b, c]]` not `[ a, [ b, c ] ]`
+Layout/SpaceInsideArrayLiteralBrackets:
+  EnforcedStyle: no_space
 
 Style/StringLiterals:
   EnforcedStyle: single_quotes
+  Include:
+    - "**/*"
 
-Style/StringLiteralsInInterpolation:
-  EnforcedStyle: double_quotes
+Bundler/DuplicatedGem:
+  Enabled: true
 
-Layout/LineLength:
-  Exclude:
-    - 'filterable.gemspec'
+Bundler/DuplicatedGroup:
+  Enabled: true
 
-# `class_methods do` is the ActiveSupport::Concern DSL wrapping the whole
-# class-level API: its length tracks the number of public methods, not the
-# complexity of any of them (each method stays covered by the other metrics).
-Metrics/BlockLength:
-  AllowedMethods:
-    - class_methods
-  Exclude:
-    - 'spec/**/*'
-    - 'filterable.gemspec'
+Bundler/OrderedGems:
+  Enabled: true
 
-# Spec support code is declarative (schema definitions, harness setup): its
-# length tracks the number of tables and columns, not complexity. Production
-# code under lib/ stays fully covered.
-Metrics/AbcSize:
-  Exclude:
-    - 'spec/**/*'
-Metrics/MethodLength:
-  Exclude:
-    - 'spec/**/*'
+Style/UnlessLogicalOperators:
+  Enabled: true
+  EnforcedStyle: forbid_logical_operators
+
+Style/CommandLiteral:
+  Enabled: true
+  EnforcedStyle: percent_x
+
+Style/PercentLiteralDelimiters:
+  PreferredDelimiters:
+    '%x': '{}'
+
+Style/Lambda:
+  Enabled: true
+  EnforcedStyle: literal
+
+Layout/ArgumentAlignment:
+  Enabled: true
+
+Layout/FirstHashElementIndentation:
+  Enabled: true
+  EnforcedStyle: consistent
+
+Layout/EndAlignment:
+  EnforcedStyleAlignWith: start_of_line
+
+Layout/MultilineMethodCallIndentation:
+  Enabled: true
+
+Layout/FirstArrayElementIndentation:
+  Enabled: true
+  EnforcedStyle: consistent
+
+Layout/DotPosition:
+  Enabled: true
+
+Layout/FirstMethodArgumentLineBreak:
+  Enabled: true
+  AllowMultilineFinalElement: true
+
+Layout/MultilineMethodCallBraceLayout:
+  Enabled: true
+
+Layout/FirstArgumentIndentation:
+  Enabled: true
+  EnforcedStyle: consistent
+
+Layout/ClosingParenthesisIndentation:
+  Enabled: true
+
+Layout/MultilineMethodArgumentLineBreaks:
+  Enabled: true
+  AllowMultilineFinalElement: true
+
+Layout/MultilineHashKeyLineBreaks:
+  Enabled: true
+  AllowMultilineFinalElement: true
+
+Layout/HashAlignment:
+  Enabled: true
