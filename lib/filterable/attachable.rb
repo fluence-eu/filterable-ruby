@@ -61,7 +61,7 @@ module Filterable
       sliced = params.slice(*declared.keys)
       sliced = sliced.to_unsafe_h if sliced.respond_to?(:to_unsafe_h)
       sliced.flat_map do |name, bounds|
-        next [] unless bounds.is_a?(Hash) && attachment_association(scope, declared[name])
+        next [] if !bounds.is_a?(Hash) || !attachment_association(scope, declared[name])
 
         entries(name, declared[name], bounds)
       end
